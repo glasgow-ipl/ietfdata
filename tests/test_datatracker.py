@@ -501,10 +501,10 @@ class TestDatatracker(unittest.TestCase):
 
 
     def test_person_ext_resource(self) -> None:
-        r = self.dt.person_ext_resource(PersonExtResourceURI(uri="/api/v1/person/personextresource/1300/"))
+        r = self.dt.person_ext_resource(PersonExtResourceURI(uri="/api/v1/person/personextresource/2502/"))
         if r is not None:
-            self.assertEqual(r.resource_uri, PersonExtResourceURI(uri="/api/v1/person/personextresource/1300/"))
-            self.assertEqual(r.id,           1300)
+            self.assertEqual(r.resource_uri, PersonExtResourceURI(uri="/api/v1/person/personextresource/2502/"))
+            self.assertEqual(r.id,           2502)
             self.assertEqual(r.display_name, "")
             self.assertEqual(r.person,       PersonURI(uri="/api/v1/person/person/20209/"))
             self.assertEqual(r.name,         ExtResourceNameURI(uri="/api/v1/name/extresourcename/github_username/"))
@@ -516,11 +516,12 @@ class TestDatatracker(unittest.TestCase):
     def test_person_ext_resources(self) -> None:
         p = self.dt.person_from_email("csp@csperkins.org")
         r = list(self.dt.person_ext_resources(p))
-        self.assertEqual(len(r), 4)
+        self.assertEqual(len(r), 5)
         self.assertEqual(r[0].value, "csperkins")
-        self.assertEqual(r[1].value, "https://orcid.org/0000-0002-3404-8964")
-        self.assertEqual(r[2].value, "https://csperkins.org/")
-        self.assertEqual(r[3].value, "https://www.gla.ac.uk/schools/computing/staff/colinperkins/")
+        self.assertEqual(r[1].value, "@csperkins@mastodon.social")
+        self.assertEqual(r[2].value, "https://orcid.org/0000-0002-3404-8964")
+        self.assertEqual(r[3].value, "https://csperkins.org/")
+        self.assertEqual(r[4].value, "https://www.gla.ac.uk/schools/computing/staff/colinperkins/")
 
 
     def test_ext_resource_name(self) -> None:
