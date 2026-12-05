@@ -2707,22 +2707,22 @@ class TestDatatracker(unittest.TestCase):
 
 
     def test_ipr_disclosure_base(self) -> None:
-        ipr_disclosure_base = self.dt.ipr_disclosure_base(IPRDisclosureBaseURI(uri="/api/v1/ipr/iprdisclosurebase/4169/"))
+        ipr_disclosure_base = self.dt.ipr_disclosure_base(IPRDisclosureBaseURI(uri="/api/v1/ipr/iprdisclosurebase/560/"))
         if ipr_disclosure_base is not None:
             self.assertEqual(ipr_disclosure_base.by,                 PersonURI(uri="/api/v1/person/person/1/"))
             self.assertEqual(ipr_disclosure_base.compliant,          True)
-            self.assertEqual(ipr_disclosure_base.docs,               [])
-            self.assertEqual(ipr_disclosure_base.holder_legal_name,  "Patent and IP Recoveries llc as use licensee for US6370629 & US6393126")
-            self.assertEqual(ipr_disclosure_base.id,                 4169)
-            self.assertEqual(ipr_disclosure_base.notes,              "See update #4099 for specifics")
+            self.assertEqual(ipr_disclosure_base.docs,               [DocumentURI(uri="/api/v1/doc/document/draft-krovetz-ocb/")])
+            self.assertEqual(ipr_disclosure_base.holder_legal_name,  "Phillip Rogaway")
+            self.assertEqual(ipr_disclosure_base.id,                 560)
+            self.assertEqual(ipr_disclosure_base.notes,              "")
             self.assertEqual(ipr_disclosure_base.other_designations, "")
-            self.assertEqual(ipr_disclosure_base.rel,                [IPRDisclosureBaseURI(uri="/api/v1/ipr/iprdisclosurebase/4102/")])
-            self.assertEqual(ipr_disclosure_base.resource_uri,       IPRDisclosureBaseURI(uri="/api/v1/ipr/iprdisclosurebase/4169/"))
-            self.assertEqual(ipr_disclosure_base.state,              IPRDisclosureStateURI(uri="/api/v1/name/iprdisclosurestatename/parked/"))
-            self.assertEqual(ipr_disclosure_base.submitter_email,    "tglassey1@protonmail.com")
-            self.assertEqual(ipr_disclosure_base.submitter_name,     "Todd Glassey")
-            self.assertEqual(ipr_disclosure_base.time,               datetime.fromisoformat("2020-05-30T16:11:44-07:00"))
-            self.assertEqual(ipr_disclosure_base.title,              "Patent and IP Recoveries llc as use licensee for US6370629 & US6393126's General License Statement")
+            self.assertEqual(ipr_disclosure_base.rel,                [])
+            self.assertEqual(ipr_disclosure_base.resource_uri,       IPRDisclosureBaseURI(uri="/api/v1/ipr/iprdisclosurebase/560/"))
+            self.assertEqual(ipr_disclosure_base.state,              IPRDisclosureStateURI(uri="/api/v1/name/iprdisclosurestatename/posted/"))
+            self.assertEqual(ipr_disclosure_base.submitter_email,    "rogaway@cs.ucdavis.edu")
+            self.assertEqual(ipr_disclosure_base.submitter_name,     "Phillip Rogaway")
+            self.assertEqual(ipr_disclosure_base.time,               datetime.fromisoformat("2005-04-06T07:00:00Z"))
+            self.assertEqual(ipr_disclosure_base.title,              "Phillip Rogaway's statement about IPR claimed in draft-krovetz-ocb-00.txt")
         else:
             self.fail("Cannot find IPR disclosure base")
 
