@@ -382,7 +382,7 @@ class DTBackendArchive(DTBackend):
                 self._db.execute(sql)
             else:
                 i = 0
-                for length in range(1, len(index_columns)):
+                for length in range(1, len(index_columns)+1):
                     for arg in combinations(index_columns, length):
                         i += 1
                         s = ", ".join(map(lambda x: f"'{x}'", arg))
