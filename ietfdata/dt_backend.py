@@ -408,11 +408,15 @@ class DTBackendArchive(DTBackend):
 
             columns = []
             to_many = []
+            to_one  = []
             sql = "SELECT column_name, column_type FROM ietf_dt_schema_columns WHERE endpoint = ?"
             val = (endpoint, )
             for column_name, column_type in dbc.execute(sql, val).fetchall():
                 if column_type == "to_many":
                     to_many.append(column_name)
+                elif column_type == "to_one":
+                    to_one.append(column_name)
+                    columns.append(column_name)
                 else:
                     columns.append(column_name)
 
@@ -433,17 +437,33 @@ class DTBackendArchive(DTBackend):
                 # The following should be INSERT INTO, but the datatracker occasionally
                 # returns duplicate values so we use INSERT OR REPLACE INTO instead, to
                 # avoid "UNIQUE constraint failed" errors from sqlite.
-                sql = f"INSERT OR REPLACE INTO {table_name} VALUES ({placeholders});"
+                col_sql = f"INSERT OR REPLACE INTO {table_name} VALUES ({placeholders});"
                 col_val = []
                 for column in columns:
+                    if column in to_one:
+                        if isinstance(item[column], str):
+                            assert item[column].startswith("/api/v1/")
+                        elif isinstance(item[column], dict):
+                            # Fields with type to_one are supposed to contain URIs that point
+                            # to other items in the database. In some places, the datatracker
+                            # is misconfigured and returns the referenced item inline. Convert
+                            # such results to strings, so they can be stored in sqlite.
+                            item[column] = str(item[column])
+                            self._log.debug(f"_download_data: converted to_one dict to string: {item[column]}")
+                        elif item[column] is None:
+                            pass
+                        else:
+                            raise RuntimeError(f"Unexpected type for to_one field: {item[column]}")
                     col_val.append(item[column])
-                dbc.execute(sql, col_val)
+                dbc.execute(col_sql, col_val)
 
                 for column in to_many:
                     for subitem in item[column]:
                         if isinstance(subitem, dict):
                             subitem = json.dumps(subitem)
-                        dbc.execute(f"INSERT INTO {table_name}_{column} VALUES (null, ?, ?);", (item["resource_uri"], subitem))
+                        sub_sql = f"INSERT INTO {table_name}_{column} VALUES (null, ?, ?);"
+                        sub_val = (item["resource_uri"], subitem)
+                        dbc.execute(sub_sql, sub_val)
                 self._db.commit()
 
 
