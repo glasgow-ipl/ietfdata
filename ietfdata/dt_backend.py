@@ -89,6 +89,9 @@ class DTBackend(ABC):
         retry_delay = 1.875
         while True:
             try:
+                # Rate limit the fetch of large amounts of data
+                time.sleep(self._multi_delay)
+
                 r = self._session.get(self._base_url + endpoint, headers={'User-Agent': self._ua}, verify=True, stream=False)
                 if r.status_code == 200:
                     self._log.debug(f"_dt_fetch: {r.status_code} {endpoint}")
@@ -175,8 +178,6 @@ class DTBackend(ABC):
                 for obj in r["objects"]:
                     yield obj
                 uri = r["meta"]["next"]
-            # Rate limit the fetch of large amounts of data
-            time.sleep(self._multi_delay)
 
 
 
