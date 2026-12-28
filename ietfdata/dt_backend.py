@@ -443,7 +443,7 @@ class DTBackendArchive(DTBackend):
                 for column in columns:
                     if column in to_one:
                         if isinstance(item[column], str):
-                            assert item[column].startswith("/api/v1/")
+                            assert item[column].startswith("/api/v1/") or item[column] == ""
                         elif isinstance(item[column], dict):
                             # Fields with type to_one are supposed to contain URIs that point
                             # to other items in the database. In some places, the datatracker
